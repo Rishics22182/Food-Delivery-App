@@ -1,25 +1,30 @@
 package com.food.fooddeliveryapp;
 
+import com.food.fooddeliveryapp.config.AppConfig;
 import com.food.fooddeliveryapp.delivery.DeliveryPartner;
 import com.food.fooddeliveryapp.order.Order;
 import com.food.fooddeliveryapp.restaurant.Restaurant;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
-
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 @SpringBootApplication
 public class FoodDeliveryAppApplication {
 
     public static void main(String[] args) {
-        ApplicationContext context = new ClassPathXmlApplicationContext("applicationContext.xml");
-        Order order = context.getBean("order", Order.class);
-        Restaurant restaurant = context.getBean(Restaurant.class);
-        DeliveryPartner partner = context.getBean(DeliveryPartner.class);
-        restaurant.setRestName("FoodApp Restaurant");
+        //this is container
+        ApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
+
+        // for restaurant
+        Restaurant restaurant = ctx.getBean(Restaurant.class);
+        restaurant.setRestName("Haldiram");
         restaurant.setConform(true);
-        order.orderDetails();
         restaurant.acceptOrder();
-        partner.deliverOrder();
+        System.out.println(restaurant);
+        DeliveryPartner deliveryPartner =  ctx.getBean(DeliveryPartner.class);
+        Order order = ctx.getBean(Order.class);
+        System.out.println(order);
+        deliveryPartner.setDeliParterName("Zomato");
+        System.out.println(deliveryPartner);
     }
 
 }

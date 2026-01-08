@@ -1,26 +1,25 @@
 package com.food.fooddeliveryapp.delivery;
 
 public class DeliveryPartner {
+    private String deliParterName;
 
-    private String partnerName;
-
-    public DeliveryPartner() {
+    public void deliver(){
+        System.out.println("Order delivered");
+        System.out.println("Order delivered by "+deliParterName);
     }
 
-    public DeliveryPartner(String partnerName) {
-        this.partnerName = partnerName;
+    public String getDeliParterName() {
+        return deliParterName;
     }
 
-    public String getPartnerName() {
-        return partnerName;
+    public void setDeliParterName(String deliParterName) {
+        this.deliParterName = deliParterName;
     }
 
-    public void setPartnerName(String partnerName) {
-        this.partnerName = partnerName;
-    }
-
-    public void deliverOrder() {
-        System.out.println("Delivery Partner: " + partnerName);
-        System.out.println("Delivery partner is delivering");
+    @Override
+    public String toString() {
+        return "DeliveryPartner{" +
+                "deliParterName='" + deliParterName + '\'' +
+                '}';
     }
 }

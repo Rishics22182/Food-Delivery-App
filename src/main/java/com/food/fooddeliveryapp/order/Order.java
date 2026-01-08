@@ -1,40 +1,27 @@
 package com.food.fooddeliveryapp.order;
 
-import org.springframework.stereotype.Component;
-
-@Component
 public class Order {
-    public String oid;
-    public String msg;
+    private String id;
+    private String orderName;
 
-    public Order(){
-
+    public Order() {
     }
 
-    public Order(String oid, String msg) {
-        this.oid = oid;
-        this.msg = msg;
-    }
-
-    public String getOid() {
-        return oid;
-    }
-
-    public void setOid(String oid) {
-        this.oid = oid;
-    }
-
-    public String getMsg() {
-        return msg;
-    }
-
-    public void setMsg(String msg) {
-        this.msg = msg;
+    public Order(String id, String orderName) {
+        this.id = id;
+        this.orderName = orderName;
     }
 
     public void orderDetails(){
-        System.out.println("id : "+oid);
-        System.out.println("Message : "+msg);
-        System.out.println("Order placed.");
+        System.out.println("Your Order is placed:");
+        System.out.println("id :"+id);
+    }
+
+    @Override
+    public String toString() {
+        return "Order{" +
+                "id='" + id + '\'' +
+                ", orderName='" + orderName + '\'' +
+                '}';
     }
 }

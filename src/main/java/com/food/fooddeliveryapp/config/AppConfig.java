@@ -3,14 +3,18 @@ package com.food.fooddeliveryapp.config;
 import com.food.fooddeliveryapp.delivery.DeliveryPartner;
 import com.food.fooddeliveryapp.restaurant.Restaurant;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.ImportResource;
+
 
 @Configuration
+@ComponentScan("com.food.fooddeliveryapp.restaurant")//component
+@ImportResource("classpath:applicationContext.xml") //XML
 public class AppConfig {
-    @Bean
-    public DeliveryPartner deliveryPartner() {
-        DeliveryPartner partner = new DeliveryPartner();
-        partner.setPartnerName("Fast Delivery Partner");
-        return partner;
+    @Bean // java object
+    public DeliveryPartner deliver(){
+        return new DeliveryPartner();
     }
+
 }
